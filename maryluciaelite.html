@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mary Lucia Elite — Book Marketing Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Didact+Gothic&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--black:#0a0805;
+--charcoal:#1a1610;
+--dark:#221e18;
+--mid:#3a3328;
+--warm-gray:#8a7d6e;
+--cream:#f5efe6;
+--cream-soft:#ede5d8;
+--gold:#c9a84c;
+--gold-light:#e8c96a;
+--gold-dim:#8a6f2e;
+--burgundy:#6b1f2a;
+--burgundy-light:#8f2d3a;
+--white:#fdfaf6;
+--font-display:'Cinzel',serif;
+--font-serif:'Cormorant Garamond',serif;
+--font-sans:'Didact Gothic',sans-serif;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--black);color:var(--cream);font-family:var(--font-serif);overflow-x:hidden;line-height:1.7}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--charcoal)}
+::-webkit-scrollbar-thumb{background:var(--gold-dim);border-radius:2px}
+
+/* CANVAS */
+#particle-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.4}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:100;padding:1.5rem 4rem;display:flex;align-items:center;justify-content:space-between;transition:all .5s ease}
+nav.scrolled{background:rgba(10,8,5,.92);backdrop-filter:blur(20px);padding:1rem 4rem;border-bottom:1px solid rgba(201,168,76,.12)}
+.nav-logo{font-family:var(--font-display);font-size:1.1rem;letter-spacing:.25em;color:var(--gold);text-decoration:none;text-transform:uppercase}
+.nav-logo span{color:var(--cream);font-size:.65rem;display:block;letter-spacing:.4em;margin-top:.15rem;font-family:var(--font-sans);font-weight:400}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-family:var(--font-sans);font-size:.75rem;letter-spacing:.2em;color:var(--warm-gray);text-decoration:none;text-transform:uppercase;transition:color .3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{font-family:var(--font-sans);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;padding:.6rem 1.5rem;border:1px solid var(--gold);color:var(--gold);text-decoration:none;transition:all .3s}
+.nav-cta:hover{background:var(--gold);color:var(--black)}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;z-index:1}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(107,31,42,.25) 0%,rgba(10,8,5,0) 60%),radial-gradient(ellipse at 80% 80%,rgba(201,168,76,.08) 0%,transparent 50%),radial-gradient(ellipse at 20% 20%,rgba(201,168,76,.06) 0%,transparent 40%);z-index:0}
+.hero-lines{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-lines::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,rgba(201,168,76,.15) 30%,rgba(201,168,76,.15) 70%,transparent);transform:translateX(-50%)}
+.hero-lines::after{content:'';position:absolute;top:50%;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,rgba(201,168,76,.08) 30%,rgba(201,168,76,.08) 70%,transparent)}
+.hero-content{position:relative;z-index:2;max-width:900px;padding:2rem}
+.hero-eyebrow{font-family:var(--font-sans);font-size:.65rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;opacity:0;animation:fadeUp .8s ease .3s forwards}
+.hero-title{font-family:var(--font-display);font-size:clamp(2.8rem,6vw,5.5rem);font-weight:400;line-height:1.1;letter-spacing:.04em;color:var(--cream);margin-bottom:1.5rem;opacity:0;animation:fadeUp 1s ease .5s forwards}
+.hero-title em{font-style:italic;color:var(--gold);font-family:var(--font-serif);font-size:1.1em;display:block}
+.hero-sub{font-family:var(--font-serif);font-size:1.15rem;font-weight:300;color:var(--warm-gray);max-width:600px;margin:0 auto 3rem;line-height:1.9;opacity:0;animation:fadeUp 1s ease .7s forwards}
+.hero-buttons{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp 1s ease .9s forwards}
+.btn-primary{font-family:var(--font-sans);font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;padding:.9rem 2.5rem;background:var(--gold);color:var(--black);text-decoration:none;transition:all .3s;position:relative;overflow:hidden}
+.btn-primary::after{content:'';position:absolute;inset:0;background:var(--white);transform:translateX(-100%);transition:transform .4s ease;z-index:0;mix-blend-mode:overlay;opacity:.2}
+.btn-primary:hover::after{transform:translateX(0)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(201,168,76,.3)}
+.btn-secondary{font-family:var(--font-sans);font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;padding:.9rem 2.5rem;border:1px solid rgba(201,168,76,.4);color:var(--cream);text-decoration:none;transition:all .3s}
+.btn-secondary:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.6rem;opacity:0;animation:fadeIn 1s ease 1.3s forwards;z-index:2}
+.hero-scroll span{font-family:var(--font-sans);font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;color:var(--warm-gray)}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollPulse 2s ease infinite}
+.hero-ornament{position:absolute;bottom:3rem;right:4rem;font-family:var(--font-display);font-size:.65rem;letter-spacing:.3em;color:rgba(201,168,76,.3);writing-mode:vertical-rl;text-transform:uppercase;z-index:2}
+
+/* DIVIDERS */
+.divider{display:flex;align-items:center;gap:1.5rem;margin:0 auto;width:fit-content;padding:3rem 0}
+.divider-line{width:60px;height:1px;background:linear-gradient(to right,transparent,var(--gold-dim))}
+.divider-line.rev{background:linear-gradient(to left,transparent,var(--gold-dim))}
+.divider-diamond{width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+
+/* SECTIONS common */
+section{position:relative;z-index:1}
+.section-eyebrow{font-family:var(--font-sans);font-size:.6rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;display:block}
+.section-title{font-family:var(--font-display);font-size:clamp(2rem,4vw,3.5rem);font-weight:400;letter-spacing:.05em;color:var(--cream);line-height:1.15}
+.section-sub{font-family:var(--font-serif);font-size:1.1rem;font-weight:300;color:var(--warm-gray);line-height:1.9;max-width:600px}
+
+/* ABOUT */
+.about{padding:8rem 4rem;background:linear-gradient(to bottom,var(--black),var(--charcoal))}
+.about-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.about-visual{position:relative}
+.about-frame{border:1px solid rgba(201,168,76,.2);padding:3rem;position:relative}
+.about-frame::before{content:'';position:absolute;top:-8px;left:-8px;right:8px;bottom:8px;border:1px solid rgba(201,168,76,.08);pointer-events:none}
+.about-quote{font-family:var(--font-serif);font-size:1.6rem;font-style:italic;color:var(--cream-soft);line-height:1.5;font-weight:300}
+.about-quote-attr{font-family:var(--font-sans);font-size:.65rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-top:1.5rem}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem}
+.stat-box{border-top:1px solid rgba(201,168,76,.2);padding-top:1.2rem}
+.stat-number{font-family:var(--font-display);font-size:2.2rem;color:var(--gold);letter-spacing:.05em}
+.stat-label{font-family:var(--font-sans);font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--warm-gray);margin-top:.3rem}
+.about-text p{font-family:var(--font-serif);font-size:1.05rem;font-weight:300;color:var(--warm-gray);line-height:2;margin-bottom:1.5rem}
+.about-text p strong{color:var(--cream);font-weight:400}
+
+/* SERVICES */
+.services{padding:8rem 4rem;background:var(--charcoal)}
+.services-header{text-align:center;max-width:700px;margin:0 auto 5rem}
+.services-header .section-sub{margin:1.5rem auto 0}
+.services-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;background:rgba(201,168,76,.08)}
+.service-card{background:var(--charcoal);padding:2.5rem;position:relative;overflow:hidden;cursor:default;transition:background .4s}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,var(--gold),transparent);opacity:0;transition:opacity .4s}
+.service-card:hover{background:var(--dark)}
+.service-card:hover::before{opacity:1}
+.service-icon{font-size:1.8rem;margin-bottom:1.5rem;display:block;color:var(--gold);font-family:var(--font-serif);font-style:italic;opacity:.7}
+.service-name{font-family:var(--font-display);font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);margin-bottom:.8rem}
+.service-desc{font-family:var(--font-serif);font-size:.95rem;font-weight:300;color:var(--warm-gray);line-height:1.8}
+.service-card-hover{position:absolute;bottom:1.5rem;right:1.5rem;font-family:var(--font-sans);font-size:.6rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;opacity:0;transform:translateX(8px);transition:all .3s}
+.service-card:hover .service-card-hover{opacity:1;transform:translateX(0)}
+
+/* PROCESS */
+.process{padding:8rem 4rem;background:linear-gradient(to bottom,var(--charcoal),var(--dark))}
+.process-inner{max-width:1000px;margin:0 auto}
+.process-header{margin-bottom:5rem}
+.process-steps{display:grid;gap:0}
+.process-step{display:grid;grid-template-columns:80px 1fr;gap:2rem;padding:2.5rem 0;border-bottom:1px solid rgba(201,168,76,.08);position:relative;transition:all .3s}
+.process-step:last-child{border-bottom:none}
+.process-step:hover .step-num{color:var(--gold)}
+.step-num{font-family:var(--font-display);font-size:3rem;color:rgba(201,168,76,.15);letter-spacing:.05em;line-height:1;align-self:start;transition:color .4s;padding-top:.2rem}
+.step-content h3{font-family:var(--font-display);font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);margin-bottom:.6rem}
+.step-content p{font-family:var(--font-serif);font-size:1rem;font-weight:300;color:var(--warm-gray);line-height:1.9}
+
+/* TRUST */
+.trust{padding:8rem 4rem;background:var(--dark);text-align:center}
+.trust-inner{max-width:1100px;margin:0 auto}
+.trust-header{margin-bottom:4rem}
+.metrics-row{display:flex;justify-content:center;gap:4rem;margin-bottom:5rem;flex-wrap:wrap}
+.metric{text-align:center}
+.metric-num{font-family:var(--font-display);font-size:3.5rem;color:var(--gold);letter-spacing:.05em;display:block}
+.metric-label{font-family:var(--font-sans);font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--warm-gray);display:block;margin-top:.4rem}
+.testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:2rem}
+.testimonial{background:var(--charcoal);border:1px solid rgba(201,168,76,.1);padding:2.5rem;text-align:left;position:relative}
+.testimonial::before{content:'\201C';font-family:var(--font-serif);font-size:5rem;color:rgba(201,168,76,.15);position:absolute;top:.5rem;left:1.5rem;line-height:1}
+.testimonial-text{font-family:var(--font-serif);font-size:1.05rem;font-style:italic;color:var(--cream-soft);line-height:1.8;font-weight:300;padding-top:1.5rem}
+.testimonial-author{margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid rgba(201,168,76,.1)}
+.testimonial-name{font-family:var(--font-display);font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+.testimonial-role{font-family:var(--font-sans);font-size:.65rem;color:var(--warm-gray);margin-top:.2rem;letter-spacing:.1em}
+
+/* PACKAGES */
+.packages{padding:8rem 4rem;background:linear-gradient(to bottom,var(--dark),var(--charcoal))}
+.packages-header{text-align:center;margin-bottom:5rem}
+.packages-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.package-card{border:1px solid rgba(201,168,76,.12);padding:2.5rem;position:relative;transition:all .4s}
+.package-card:hover{border-color:rgba(201,168,76,.4);transform:translateY(-4px)}
+.package-card.featured{border-color:var(--gold);background:linear-gradient(135deg,rgba(201,168,76,.05),rgba(107,31,42,.05))}
+.package-tag{font-family:var(--font-sans);font-size:.55rem;letter-spacing:.35em;text-transform:uppercase;padding:.35rem 1rem;background:var(--gold);color:var(--black);display:inline-block;margin-bottom:1.5rem}
+.package-tag.prem{background:var(--burgundy);color:var(--cream)}
+.package-name{font-family:var(--font-display);font-size:1.3rem;letter-spacing:.1em;color:var(--cream);margin-bottom:.5rem}
+.package-tagline{font-family:var(--font-serif);font-size:.9rem;font-style:italic;color:var(--warm-gray);margin-bottom:1.5rem}
+.package-price{font-family:var(--font-display);font-size:2.5rem;color:var(--gold);letter-spacing:.05em;margin-bottom:.3rem}
+.package-price sup{font-size:1rem;vertical-align:top;margin-top:.5rem}
+.package-period{font-family:var(--font-sans);font-size:.6rem;letter-spacing:.2em;color:var(--warm-gray);text-transform:uppercase;margin-bottom:2rem}
+.package-features{list-style:none;margin-bottom:2rem}
+.package-features li{font-family:var(--font-serif);font-size:.9rem;color:var(--warm-gray);padding:.5rem 0;border-bottom:1px solid rgba(201,168,76,.06);display:flex;gap:.8rem;align-items:baseline}
+.package-features li::before{content:'—';color:var(--gold);flex-shrink:0;font-size:.8rem}
+.pkg-btn{display:block;text-align:center;font-family:var(--font-sans);font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;padding:.8rem;border:1px solid rgba(201,168,76,.3);color:var(--cream);text-decoration:none;transition:all .3s}
+.pkg-btn:hover,.package-card.featured .pkg-btn{background:var(--gold);color:var(--black);border-color:var(--gold)}
+
+/* CONTACT */
+.contact{padding:8rem 4rem;background:var(--charcoal);position:relative;overflow:hidden}
+.contact::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--gold-dim),transparent)}
+.contact-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.contact-info .section-sub{margin-top:1.5rem;margin-bottom:2.5rem}
+.contact-detail{display:flex;gap:1rem;margin-bottom:1.5rem;align-items:start}
+.contact-detail-icon{font-family:var(--font-serif);font-size:1.2rem;color:var(--gold);flex-shrink:0;margin-top:.1rem;font-style:italic}
+.contact-detail-text{font-family:var(--font-sans);font-size:.75rem;letter-spacing:.1em;color:var(--warm-gray)}
+.contact-detail-text a{color:var(--cream);text-decoration:none;transition:color .3s}
+.contact-detail-text a:hover{color:var(--gold)}
+.contact-detail-label{font-family:var(--font-sans);font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-dim);display:block;margin-bottom:.2rem}
+.contact-form{display:flex;flex-direction:column;gap:1.2rem}
+.form-group{display:flex;flex-direction:column;gap:.4rem}
+.form-group label{font-family:var(--font-sans);font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);display:block}
+.form-group input,.form-group textarea,.form-group select{background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.15);color:var(--cream);padding:.9rem 1.1rem;font-family:var(--font-serif);font-size:.95rem;transition:border-color .3s;width:100%;outline:none;appearance:none}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:rgba(201,168,76,.5)}
+.form-group textarea{height:110px;resize:vertical}
+.form-group select option{background:var(--charcoal);color:var(--cream)}
+.form-submit{font-family:var(--font-sans);font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;padding:.9rem;background:var(--gold);color:var(--black);border:none;cursor:pointer;transition:all .3s;width:100%}
+.form-submit:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 30px rgba(201,168,76,.25)}
+
+/* FOOTER */
+footer{background:var(--black);border-top:1px solid rgba(201,168,76,.1);padding:3rem 4rem}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2rem}
+.footer-logo{font-family:var(--font-display);font-size:.9rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+.footer-logo span{display:block;font-family:var(--font-sans);font-size:.55rem;letter-spacing:.5em;color:var(--warm-gray);margin-top:.2rem}
+.footer-links{display:flex;gap:2rem;list-style:none;flex-wrap:wrap}
+.footer-links a{font-family:var(--font-sans);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--warm-gray);text-decoration:none;transition:color .3s}
+.footer-links a:hover{color:var(--gold)}
+.footer-copy{font-family:var(--font-sans);font-size:.6rem;letter-spacing:.1em;color:rgba(138,125,110,.4)}
+.footer-social{display:flex;gap:1rem}
+.footer-social a{width:32px;height:32px;border:1px solid rgba(201,168,76,.15);display:flex;align-items:center;justify-content:center;color:var(--warm-gray);text-decoration:none;font-family:var(--font-sans);font-size:.6rem;transition:all .3s}
+.footer-social a:hover{border-color:var(--gold);color:var(--gold)}
+
+/* REVEAL ANIMATION */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+
+/* KEYFRAMES */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes scrollPulse{0%,100%{opacity:.3;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.2)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes counterUp{from{opacity:0}to{opacity:1}}
+
+/* BOOK VISUAL */
+.book-float{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:200px;opacity:0;animation:fadeIn 1.2s ease 1.1s forwards}
+.book-stack{position:relative;width:160px;height:240px;margin:0 auto}
+.book-cover{position:absolute;width:140px;height:200px;background:linear-gradient(135deg,var(--burgundy),#3d0f17);border:1px solid rgba(201,168,76,.3);box-shadow:6px 6px 30px rgba(0,0,0,.6),-1px -1px 0 rgba(201,168,76,.2);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5rem;animation:float 6s ease infinite}
+.book-cover-title{font-family:var(--font-display);font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);text-align:center;padding:.5rem}
+.book-spine{position:absolute;right:0;top:4px;width:16px;height:200px;background:linear-gradient(to right,var(--burgundy-light),var(--burgundy));border-right:1px solid rgba(201,168,76,.2)}
+.book-shadow{position:absolute;bottom:-16px;left:10px;width:130px;height:16px;background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent);filter:blur(4px)}
+.book-sparkle{position:absolute;width:4px;height:4px;background:var(--gold);border-radius:50%;animation:float 4s ease infinite}
+.book-sparkle:nth-child(1){top:10%;left:-20px;animation-delay:0s;opacity:.6}
+.book-sparkle:nth-child(2){top:60%;left:-30px;animation-delay:1s;opacity:.4}
+.book-sparkle:nth-child(3){top:30%;right:-20px;animation-delay:2s;opacity:.5}
+
+/* GOLD BAND */
+.gold-band{background:var(--gold);padding:1.5rem 4rem;text-align:center}
+.gold-band p{font-family:var(--font-display);font-size:.85rem;letter-spacing:.35em;text-transform:uppercase;color:var(--black)}
+
+/* MOBILE */
+@media(max-width:900px){
+nav{padding:1.2rem 1.5rem}
+nav.scrolled{padding:.8rem 1.5rem}
+.nav-links{display:none}
+.hero-content{padding:1.5rem}
+.about-inner,.contact-inner{grid-template-columns:1fr;gap:3rem}
+.about{padding:5rem 1.5rem}
+.services{padding:5rem 1.5rem}
+.process{padding:5rem 1.5rem}
+.trust{padding:5rem 1.5rem}
+.packages{padding:5rem 1.5rem}
+.contact{padding:5rem 1.5rem}
+footer{padding:2rem 1.5rem}
+.metrics-row{gap:2rem}
+.book-float{display:none}
+.hero{padding:0 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<canvas id="particle-canvas"></canvas>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo">Mary Lucia Elite<span>Book Marketing Agency</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Book a Consultation</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Elite Book Marketing & Author Promotion</p>
+    <h1 class="hero-title">Your Story Deserves<em>the World's Attention.</em></h1>
+    <p class="hero-sub">We help authors transform books into unforgettable brands through elite marketing, strategic promotion, and cinematic creative work — across Europe and beyond.</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">Book a Consultation</a>
+      <a href="#services" class="btn-secondary">Explore Services</a>
+    </div>
+  </div>
+  <div class="book-float" aria-hidden="true">
+    <div class="book-stack">
+      <div class="book-sparkle"></div>
+      <div class="book-sparkle"></div>
+      <div class="book-sparkle"></div>
+      <div class="book-cover">
+        <div class="book-cover-title">Your Next Bestseller</div>
+      </div>
+      <div class="book-spine"></div>
+      <div class="book-shadow"></div>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+  <p class="hero-ornament" aria-hidden="true">Est. Mary Lucia Elite</p>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-visual reveal">
+      <div class="about-frame">
+        <p class="about-quote">"Every great book deserves a stage equal to its words. We build that stage — and fill the audience."</p>
+        <p class="about-quote-attr">— Mary Lucia Elite</p>
+        <div class="about-stats">
+          <div class="stat-box">
+            <div class="stat-number" data-target="200">0</div>
+            <div class="stat-label">Authors Promoted</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number" data-target="12">0</div>
+            <div class="stat-label">Markets Reached</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number" data-target="5">0</div>
+            <div class="stat-label">Languages Served</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number" data-target="98">0</div>
+            <div class="stat-label">Client Satisfaction</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text reveal reveal-delay-2">
+      <span class="section-eyebrow">Who We Are</span>
+      <h2 class="section-title">We Speak the Language<br>of Stories.</h2>
+      <div class="divider" style="margin:1.5rem 0;padding:0">
+        <div class="divider-line"></div>
+        <div class="divider-diamond"></div>
+        <div class="divider-line rev"></div>
+      </div>
+      <p>At Mary Lucia Elite, we believe that remarkable books deserve remarkable audiences. We are not merely marketers — we are <strong>advocates for literary work</strong>, passionate about connecting authors with the readers who will truly understand them.</p>
+      <p>We combine <strong>deep market intelligence</strong>, cinematic creative production, and precision strategy to position your book at the forefront of cultural conversation — from the Amazon bestseller lists to the BookTok feeds shaping tomorrow's reading culture.</p>
+      <p>From German-speaking Europe to Scandinavian markets, from French literary circles to Italian publishing houses, <strong>we speak your readers' language</strong> — literally and emotionally.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header reveal">
+    <span class="section-eyebrow">What We Offer</span>
+    <h2 class="section-title">A Complete Campaign,<br>Not a Checklist.</h2>
+    <p class="section-sub">Every service we offer is part of a connected journey — from the moment a reader discovers your book to the moment they become a lifelong follower of your work.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="service-icon">◈</span>
+      <h3 class="service-name">Amazon Metadata Optimization</h3>
+      <p class="service-desc">Precision keyword research, category selection, and listing architecture that makes your book discoverable to readers actively searching for exactly what you've written.</p>
+      <span class="service-card-hover">Learn More →</span>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <span class="service-icon">✦</span>
+      <h3 class="service-name">A+ Content & Amazon Ads</h3>
+      <p class="service-desc">Visually stunning Amazon A+ panels and targeted ad campaigns that transform browser traffic into committed buyers — with transparent ROI reporting on every campaign.</p>
+      <span class="service-card-hover">Learn More →</span>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <span class="service-icon">◉</span>
+      <h3 class="service-name">Cinematic Book Trailer</h3>
+      <p class="service-desc">Film-quality book trailer production that captures the emotional essence of your work and compels audiences across social media, YouTube, and press placements to stop and watch.</p>
+      <span class="service-card-hover">Learn More →</span>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">❋</span>
+      <h3 class="service-name">TikTok & BookTok Promotion</h3>
+      <p class="service-desc">Strategic placement within the world's fastest-growing book discovery community. We connect your work with the creators whose audiences are already seeking your genre.</p>
+      <span class="service-card-hover">Learn More →</span>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <span class="service-icon">◇</span>
+      <h3 class="service-name">Social Media & Influencer Marketing</h3>
+      <p class="service-desc">Curated influencer partnerships, editorial social content, and community-building campaigns that grow your author platform with readers who genuinely love your voice.</p>
+      <span class="service-card-hover">Learn More →</span>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <span class="service-icon">✧</span>
+      <h3 class="service-name">Goodreads Listopia Placement</h3>
+      <p class="service-desc">Strategic placement on high-traffic Goodreads lists that position your book alongside established titles, increasing discovery and adding powerful social proof where readers research before buying.</p>
+      <span class="service-card-hover">Learn More →</span>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">◈</span>
+      <h3 class="service-name">Book Club Promotion</h3>
+      <p class="service-desc">Targeted outreach to active book clubs, reading communities, and literary discussion groups — placing your book in the conversations that create the most loyal, word-of-mouth readers.</p>
+      <span class="service-card-hover">Learn More →</span>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <span class="service-icon">◉</span>
+      <h3 class="service-name">Review & Social Proof Campaigns</h3>
+      <p class="service-desc">Ethically structured review generation campaigns that build the credibility signals that move undecided readers into committed buyers, across Amazon, Goodreads, and editorial media.</p>
+      <span class="service-card-hover">Learn More →</span>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <span class="service-icon">✦</span>
+      <h3 class="service-name">Email Marketing & Newsletters</h3>
+      <p class="service-desc">Author newsletter strategy, launch sequences, and ongoing reader relationship campaigns that build an audience you own — independent of any algorithm or platform shift.</p>
+      <span class="service-card-hover">Learn More →</span>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">❋</span>
+      <h3 class="service-name">Author Website & Branding</h3>
+      <p class="service-desc">Complete author identity design — logo, typography, color language, and a website that positions you as the serious literary presence you are, not simply another self-published author.</p>
+      <span class="service-card-hover">Learn More →</span>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <span class="service-icon">◇</span>
+      <h3 class="service-name">Synopsis Revamping</h3>
+      <p class="service-desc">Professionally rewritten book descriptions that lead with emotional hooks, speak directly to your ideal reader's desires, and convert curiosity into sales — across all major retail platforms.</p>
+      <span class="service-card-hover">Learn More →</span>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <span class="service-icon">✧</span>
+      <h3 class="service-name">Bestseller Strategy & Bulk Buyers</h3>
+      <p class="service-desc">Coordinated launch strategy for bestseller list qualification, combined with institutional bulk buyer outreach to libraries, corporate clients, educational bodies, and reading organizations.</p>
+      <span class="service-card-hover">Learn More →</span>
+    </div>
+  </div>
+</section>
+
+<!-- GOLD BAND -->
+<div class="gold-band">
+  <p>Book Translation Consultancy — ROI Reporting — Multi-Market Campaign Management</p>
+</div>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="process-inner">
+    <div class="process-header reveal">
+      <span class="section-eyebrow">How We Work</span>
+      <h2 class="section-title">The Journey from<br>Manuscript to Movement.</h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h3>Discovery & Strategic Profile</h3>
+          <p>We study your book, your existing audience, your market position, and your ambitions. Every campaign begins with deep listening — not a template. This research phase defines everything that follows.</p>
+        </div>
+      </div>
+      <div class="process-step reveal reveal-delay-1">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h3>Campaign Architecture</h3>
+          <p>We design a tailored campaign roadmap that sequences each service for maximum compounding impact. Discovery services open the door. Conversion services close the sale. Retention services build the community that carries your next book further.</p>
+        </div>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h3>Creative Production</h3>
+          <p>Our team produces every deliverable — trailers, mockups, metadata, ad copy, social content — to the standard of a major publishing house. Nothing generic. Everything made for your book specifically.</p>
+        </div>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <h3>Execution & Optimization</h3>
+          <p>We launch, monitor, and continuously refine. Campaigns adapt to reader behaviour in real time, ensuring every investment is working as hard as possible throughout the promotional window.</p>
+        </div>
+      </div>
+      <div class="process-step reveal reveal-delay-4">
+        <div class="step-num">05</div>
+        <div class="step-content">
+          <h3>Reporting & Next Chapter</h3>
+          <p>Transparent ROI reporting shows exactly what your campaign achieved and where momentum can be extended. We close with a clear map of what comes next — because a well-launched book is the beginning, not the end.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust" id="trust">
+  <div class="trust-inner">
+    <div class="trust-header reveal">
+      <span class="section-eyebrow">Proof of Work</span>
+      <h2 class="section-title">Authors Who Trusted Their Stories With Us.</h2>
+    </div>
+    <div class="metrics-row reveal">
+      <div class="metric">
+        <span class="metric-num" data-count="200">200+</span>
+        <span class="metric-label">Authors Served</span>
+      </div>
+      <div class="metric">
+        <span class="metric-num">5</span>
+        <span class="metric-label">European Markets</span>
+      </div>
+      <div class="metric">
+        <span class="metric-num">12+</span>
+        <span class="metric-label">Genres Handled</span>
+      </div>
+      <div class="metric">
+        <span class="metric-num">€1.5M+</span>
+        <span class="metric-label">Author Revenues Influenced</span>
+      </div>
+    </div>
+    <div class="testimonials">
+      <div class="testimonial reveal">
+        <p class="testimonial-text">The cinematic mockup Mary Lucia created for my novel was unlike anything I had seen from a marketing agency. It communicated the soul of my book in seconds. Sales followed within weeks of the campaign launch.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-name">Peter W.</div>
+          <div class="testimonial-role">Literary Fiction Author — Zurich</div>
+        </div>
+      </div>
+      <div class="testimonial reveal reveal-delay-1">
+        <p class="testimonial-text">Working with Mary Lucia Elite was the turning point for my book's visibility in the German market. The attention to my specific reader audience — not a general audience — made all the difference in the campaigns they designed.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-name">E. Jecker L.</div>
+          <div class="testimonial-role">Non-Fiction Author — Switzerland</div>
+        </div>
+      </div>
+      <div class="testimonial reveal reveal-delay-2">
+        <p class="testimonial-text">I had worked with two other agencies before. Neither of them read my book before pitching a campaign. Mary Lucia Elite opened with an analysis of my themes that showed they had genuinely studied the work. That changes everything.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-name">T. C. K.</div>
+          <div class="testimonial-role">Author — Denmark</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages" id="packages">
+  <div class="packages-header reveal">
+    <span class="section-eyebrow">Investment</span>
+    <h2 class="section-title">Three Levels of Ambition.</h2>
+    <p class="section-sub" style="margin:.8rem auto 0">Every campaign is calibrated to your book, your market, and your goals. The packages below are starting frameworks — not limits.</p>
+  </div>
+  <div class="packages-grid">
+    <div class="package-card reveal">
+      <span class="package-tag">Starter</span>
+      <h3 class="package-name">Foundation</h3>
+      <p class="package-tagline">First impressions that convert.</p>
+      <div class="package-price"><sup>€</sup>250</div>
+      <p class="package-period">One-time campaign investment</p>
+      <ul class="package-features">
+        <li>Amazon Metadata Optimization</li>
+        <li>Synopsis Revamping</li>
+        <li>Goodreads Listopia Placement</li>
+        <li>Cinematic Book Mockup</li>
+        <li>Campaign Report</li>
+      </ul>
+      <a href="#contact" class="pkg-btn">Begin Here</a>
+    </div>
+    <div class="package-card featured reveal reveal-delay-1">
+      <span class="package-tag prem">Most Popular</span>
+      <h3 class="package-name">Momentum</h3>
+      <p class="package-tagline">Visibility that builds and compounds.</p>
+      <div class="package-price"><sup>€</sup>750</div>
+      <p class="package-period">Full campaign package</p>
+      <ul class="package-features">
+        <li>Everything in Foundation</li>
+        <li>TikTok & BookTok Campaign</li>
+        <li>Social Media & Influencer Reach</li>
+        <li>Review & Social Proof Campaign</li>
+        <li>Book Club Promotion</li>
+        <li>Email Marketing Sequence</li>
+        <li>Amazon A+ Content</li>
+      </ul>
+      <a href="#contact" class="pkg-btn">Build Momentum</a>
+    </div>
+    <div class="package-card reveal reveal-delay-2">
+      <span class="package-tag prem" style="background:var(--dark);color:var(--gold);border:1px solid var(--gold-dim)">Elite</span>
+      <h3 class="package-name">Full Campaign</h3>
+      <p class="package-tagline">The complete author launch ecosystem.</p>
+      <div class="package-price"><sup>€</sup>1,530</div>
+      <p class="package-period">Comprehensive campaign investment</p>
+      <ul class="package-features">
+        <li>Everything in Momentum</li>
+        <li>Cinematic Book Trailer</li>
+        <li>Author Website & Branding</li>
+        <li>Amazon Ads Management</li>
+        <li>Bestseller Strategy</li>
+        <li>Bulk Buyer Outreach</li>
+        <li>Multi-market Translation Consultancy</li>
+        <li>Full ROI Reporting</li>
+      </ul>
+      <a href="#contact" class="pkg-btn">Go Elite</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info reveal">
+      <span class="section-eyebrow">Get In Touch</span>
+      <h2 class="section-title">Let's Talk About Your Book.</h2>
+      <p class="section-sub">Every author journey is different. Tell us about yours — we will respond within 48 hours with a personalised assessment of how we can best serve your work.</p>
+      <div class="contact-detail">
+        <span class="contact-detail-icon">✉</span>
+        <div class="contact-detail-text">
+          <span class="contact-detail-label">Email</span>
+          <a href="mailto:luciajmerkley@gmail.com">luciajmerkley@gmail.com</a>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-icon">◈</span>
+        <div class="contact-detail-text">
+          <span class="contact-detail-label">Markets Served</span>
+          German · French · Italian · Scandinavian · Turkish · English
+        </div>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-icon">◉</span>
+        <div class="contact-detail-text">
+          <span class="contact-detail-label">Website</span>
+          <a href="https://maryluciaelite.mystrikingly.com" target="_blank" rel="noopener">maryluciaelite.mystrikingly.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="contact-form">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="As you would like to be addressed">
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label for="book">Book Title</label>
+          <input type="text" id="book" placeholder="Working title or published title">
+        </div>
+        <div class="form-group">
+          <label for="service">Primary Interest</label>
+          <select id="service">
+            <option value="">Select a service area</option>
+            <option>Amazon Optimization</option>
+            <option>Cinematic Book Trailer</option>
+            <option>TikTok & Social Promotion</option>
+            <option>Full Campaign Package</option>
+            <option>Author Branding</option>
+            <option>Goodreads & Review Campaigns</option>
+            <option>Not sure — I want guidance</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Tell Us About Your Book</label>
+          <textarea id="message" placeholder="Genre, target audience, where you are in the publishing journey, and what outcome matters most to you..."></textarea>
+        </div>
+        <button class="form-submit" type="button">Send Your Enquiry</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">Mary Lucia Elite<span>Book Marketing Agency</span></div>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="footer-social">
+      <a href="#" aria-label="Instagram">In</a>
+      <a href="#" aria-label="TikTok">Tk</a>
+      <a href="#" aria-label="LinkedIn">Li</a>
+    </div>
+    <p class="footer-copy">© 2025 Mary Lucia Elite. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+// PARTICLES
+const canvas = document.getElementById('particle-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}
+resize();
+window.addEventListener('resize',resize);
+class Particle{
+  constructor(){this.reset()}
+  reset(){
+    this.x=Math.random()*canvas.width;
+    this.y=Math.random()*canvas.height;
+    this.size=Math.random()*1.5+.3;
+    this.speedX=(Math.random()-.5)*.15;
+    this.speedY=(Math.random()-.5)*.15;
+    this.opacity=Math.random()*.4+.05;
+    this.color=Math.random()>.7?'201,168,76':'245,239,230';
+  }
+  update(){
+    this.x+=this.speedX;this.y+=this.speedY;
+    if(this.x<0||this.x>canvas.width||this.y<0||this.y>canvas.height)this.reset();
+  }
+  draw(){
+    ctx.save();ctx.globalAlpha=this.opacity;
+    ctx.fillStyle=`rgb(${this.color})`;
+    ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+    ctx.fill();ctx.restore();
+  }
+}
+for(let i=0;i<80;i++)particles.push(new Particle());
+function animateParticles(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{p.update();p.draw()});
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// NAV SCROLL
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>60);
+});
+
+// REVEAL ON SCROLL
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.12});
+reveals.forEach(r=>observer.observe(r));
+
+// ANIMATED COUNTERS
+function animateCounter(el,target,suffix=''){
+  let start=0;const dur=2000;const step=Math.ceil(target/60);
+  const startTime=performance.now();
+  function update(now){
+    const elapsed=now-startTime;
+    const progress=Math.min(elapsed/dur,1);
+    const eased=1-Math.pow(1-progress,3);
+    const current=Math.floor(eased*target);
+    el.textContent=current+suffix;
+    if(progress<1)requestAnimationFrame(update);
+    else el.textContent=target+suffix;
+  }
+  requestAnimationFrame(update);
+}
+const counterObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target;
+      const target=parseInt(el.dataset.target);
+      animateCounter(el,target,el.dataset.suffix||'');
+      counterObserver.unobserve(el);
+    }
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-target]').forEach(el=>counterObserver.observe(el));
+
+// FORM SUBMISSION
+document.querySelector('.form-submit').addEventListener('click',function(){
+  const name=document.getElementById('name').value.trim();
+  const email=document.getElementById('email').value.trim();
+  if(!name||!email){
+    this.textContent='Please fill in Name and Email';
+    this.style.background='var(--burgundy)';
+    this.style.color='var(--cream)';
+    setTimeout(()=>{this.textContent='Send Your Enquiry';this.style.background='';this.style.color='';},2500);
+    return;
+  }
+  this.textContent='Enquiry Sent — We Will Be In Touch';
+  this.style.background='var(--charcoal)';
+  this.style.color='var(--gold)';
+  this.style.border='1px solid var(--gold)';
+  this.disabled=true;
+});
+
+// SMOOTH NAV LINKS
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const target=document.querySelector(a.getAttribute('href'));
+    if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+</script>
+</body>
+</html>
